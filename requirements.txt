@@ -1,0 +1,18 @@
+# AeroAudit - Wireless Security Auditing Tool
+# Core dependencies
+pandas>=2.0.0
+click>=8.1.0
+geopy>=2.4.0
+
+# XML parsing (stdlib xml.etree is used, lxml for robustness)
+lxml>=4.9.0
+
+# Report generation
+jinja2>=3.1.0
+
+# CLI output formatting
+rich>=13.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0

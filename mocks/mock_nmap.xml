@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<nmaprun scanner="nmap" args="nmap -sV -O -oX mock_nmap.xml 10.0.50.0/24" start="1718442120" startstr="Sat Jun 15 09:22:00 2025" version="7.94" xmloutputversion="1.05">
+  <scaninfo type="syn" protocol="tcp" numservices="1000" services="1-1024"/>
+  <verbose level="0"/>
+  <debugging level="0"/>
+
+  <!-- Industrial IP Camera - Hikvision -->
+  <host starttime="1718442125" endtime="1718442140">
+    <status state="up" reason="arp-response"/>
+    <address addr="10.0.50.10" addrtype="ipv4"/>
+    <address addr="A0:B1:C2:D3:E4:01" addrtype="mac" vendor="Hangzhou Hikvision"/>
+    <hostnames>
+      <hostname name="cam-warehouse-01.factory.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="23">
+        <state state="open" reason="syn-ack"/>
+        <service name="telnet" product="BusyBox telnetd" version="1.24.1" extrainfo="embedded" method="probed" conf="10"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="Hikvision IP Camera httpd" version="2.3" method="probed" conf="10"/>
+      </port>
+      <port protocol="tcp" portid="554">
+        <state state="open" reason="syn-ack"/>
+        <service name="rtsp" product="Hikvision RTSP" method="probed" conf="8"/>
+      </port>
+      <port protocol="tcp" portid="8080">
+        <state state="open" reason="syn-ack"/>
+        <service name="http-proxy" product="Hikvision Web UI" method="probed" conf="8"/>
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 3.10 - 4.4 (embedded)" accuracy="92"/>
+    </os>
+  </host>
+
+  <!-- Industrial PLC Controller - Siemens S7 -->
+  <host starttime="1718442142" endtime="1718442158">
+    <status state="up" reason="arp-response"/>
+    <address addr="10.0.50.20" addrtype="ipv4"/>
+    <address addr="B0:C1:D2:E3:F4:02" addrtype="mac" vendor="Siemens AG"/>
+    <hostnames>
+      <hostname name="plc-line-a.factory.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack"/>
+        <service name="ftp" product="vsftpd" version="2.3.4" method="probed" conf="10"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="Siemens S7 Web Server" version="4.2" method="probed" conf="9"/>
+      </port>
+      <port protocol="tcp" portid="102">
+        <state state="open" reason="syn-ack"/>
+        <service name="iso-tsap" product="Siemens S7comm" method="probed" conf="10"/>
+      </port>
+      <port protocol="tcp" portid="502">
+        <state state="open" reason="syn-ack"/>
+        <service name="modbus" product="Modbus TCP" method="probed" conf="9"/>
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Siemens SIMATIC S7-1200 PLC" accuracy="96"/>
+    </os>
+  </host>
+
+  <!-- Building Management System - HVAC Controller -->
+  <host starttime="1718442160" endtime="1718442175">
+    <status state="up" reason="arp-response"/>
+    <address addr="10.0.50.30" addrtype="ipv4"/>
+    <address addr="C0:D1:E2:F3:04:03" addrtype="mac" vendor="Honeywell"/>
+    <hostnames>
+      <hostname name="hvac-bldg-2.factory.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack"/>
+        <service name="ftp" product="ProFTPD" version="1.3.5" method="probed" conf="10"/>
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="open" reason="syn-ack"/>
+        <service name="telnet" product="Honeywell JACE telnetd" version="" method="probed" conf="8"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="Niagara Web Server" version="4.7" method="probed" conf="9"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="Niagara Web Server" version="4.7" tunnel="ssl" method="probed" conf="9"/>
+      </port>
+      <port protocol="tcp" portid="47808">
+        <state state="open" reason="syn-ack"/>
+        <service name="bacnet" product="BACnet/IP" method="probed" conf="7"/>
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 4.4 (embedded)" accuracy="88"/>
+    </os>
+  </host>
+
+  <!-- Wireless Access Point - Rogue/Misconfigured -->
+  <host starttime="1718442177" endtime="1718442190">
+    <status state="up" reason="arp-response"/>
+    <address addr="10.0.50.40" addrtype="ipv4"/>
+    <address addr="D0:E1:F2:03:14:04" addrtype="mac" vendor="TP-Link Technologies"/>
+    <hostnames>
+      <hostname name="" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="23">
+        <state state="open" reason="syn-ack"/>
+        <service name="telnet" product="TP-Link telnetd" method="probed" conf="8"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="TP-Link WR841N WAP http config" version="3.16.9" method="probed" conf="10"/>
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 2.6 (MIPS)" accuracy="90"/>
+    </os>
+  </host>
+
+  <!-- Environmental Sensor Gateway -->
+  <host starttime="1718442192" endtime="1718442205">
+    <status state="up" reason="arp-response"/>
+    <address addr="10.0.50.50" addrtype="ipv4"/>
+    <address addr="E0:F1:02:13:24:05" addrtype="mac" vendor="Espressif"/>
+    <hostnames>
+      <hostname name="env-sensor-gw.factory.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack"/>
+        <service name="ftp" product="MicroPython FTP" version="1.0" method="probed" conf="6"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="MicroPython HTTP" version="1.0" method="probed" conf="6"/>
+      </port>
+      <port protocol="tcp" portid="1883">
+        <state state="open" reason="syn-ack"/>
+        <service name="mqtt" product="Mosquitto MQTT" version="2.0.15" method="probed" conf="9"/>
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Espressif ESP32 (FreeRTOS)" accuracy="85"/>
+    </os>
+  </host>
+
+  <!-- Badge Reader / Access Control -->
+  <host starttime="1718442207" endtime="1718442220">
+    <status state="up" reason="arp-response"/>
+    <address addr="10.0.50.60" addrtype="ipv4"/>
+    <address addr="F0:01:12:23:34:06" addrtype="mac" vendor="HID Global"/>
+    <hostnames>
+      <hostname name="badge-gate-north.factory.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="23">
+        <state state="open" reason="syn-ack"/>
+        <service name="telnet" product="BusyBox telnetd" version="1.21" method="probed" conf="8"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="HID VertX Web" version="2.1" method="probed" conf="9"/>
+      </port>
+      <port protocol="tcp" portid="4070">
+        <state state="open" reason="syn-ack"/>
+        <service name="vertx" product="HID VertX Controller" method="probed" conf="7"/>
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 3.2 (ARM)" accuracy="87"/>
+    </os>
+  </host>
+
+  <runstats>
+    <finished time="1718442230" timestr="Sat Jun 15 09:23:50 2025" elapsed="110.00"/>
+    <hosts up="6" down="248" total="254"/>
+  </runstats>
+</nmaprun>
